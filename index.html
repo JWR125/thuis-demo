@@ -113,7 +113,7 @@ function teken(){
  v.style.backgroundPosition='0 0,'+l.map(()=>pos).join(',');
  const [k,ti,st]=TEKST[s.pagina]; kicker.textContent=k; titel.textContent=ti; document.getElementById("status").textContent=st;
  const w=s.net, m=document.getElementById('mast'), kl=w<0?'#2196f3':w>=3000?'#f44336':w>=1500?'#ff9800':'#4caf50';
- lbl(m,560,476,'translate(0,-50%)'); m.hidden=s.pagina==='auto'; m.style.color=m.style.borderColor=kl;
+ lbl(m,520,456,'translate(-100%,-50%)'); m.hidden=s.pagina==='auto'; m.style.color=m.style.borderColor=kl;
  m.textContent='● '+watt(w)+(w<0?' terug':'');
  const zl=document.getElementById('zonl'); lbl(zl,686,203,'translate(-50%,-50%)');
  zl.hidden=s.pagina==='auto'||s.pagina==='cameras'||!s.zon; zl.style.color=zl.style.borderColor='#fbbf24'; zl.textContent='● '+watt(s.zonW);
