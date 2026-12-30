@@ -36,8 +36,8 @@
  #ingangen small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:400;opacity:.8}
  @container(max-width:600px){
   .pil{left:10px} #weerk{top:10px;width:34px;height:34px} #weerk b{font-size:13px}
-  #prijsk{left:18px;right:18px;width:auto;bottom:236px;height:48px;padding:0 14px}
-  #v.metprijs{height:700px} #v.metprijs .tekst{bottom:310px}
+  #prijsk{left:18px;right:18px;width:auto;bottom:160px;height:48px;padding:0 14px}
+  #v{height:calc(568px + var(--hoger,0px))} #v.metprijs{height:624px} #v.metprijs .tekst{bottom:234px}
   #tandw{top:10px;left:auto;right:10px;width:34px;height:34px} #tandw svg{width:20px;height:20px}
   #naar-home{top:10px;right:50px;width:34px;height:34px}
   #ingangen{inset:auto 10px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -173,7 +173,7 @@ const kamerActie={
 const INGANGEN={
  home:()=>[['Kamers','kamers','▦',lichtStatus()],['Alles uit','!donker','◌','behalve tuin'],['Auto','@auto','▰',s.auto?watt(s.auto):'80% · 320 km'],
   ['Klimaat','@klimaat','♨',modi[s.airco]],['Energie & kosten','@energie','ϟ',watt(s.net)+' net'],
-  ["Camera's",'@cameras','◉','Live beelden'],['Verlichting','@verlichting','☼',lichtStatus()]],
+  ["Camera's",'@cameras','◉','Live beelden']],
  klimaat:()=>[['Kachel','kachel','♨',s.kachel?'Aan':'Uit'],['Airco beneden','airco-beneden','❄',modi[s.airco]],['Airco boven','airco-boven','❄',modi[s.airco]],
   ['Radiatoren','radiatoren','♨'],['Kachelgebruik','kachelgebruik','▥'],['Airco-verbruik','airco-detail','▥','Beide units samen']],
  energie:()=>[['Prijs','prijs','€'],['Zon','zon','☼',watt(s.zonW)],['Net','net','ϟ',watt(s.net)],['Auto','@auto','▰',s.auto?watt(s.auto):'€ 1,62 vandaag'],
@@ -189,6 +189,7 @@ function tekenIngangen(){
  const p=s.pagina;
  const lijst=INGANGEN[p]?.()||[['Licht','!licht','☼',lichtStatus()],['Scènes','scenes','☼'],...(kamerActie[p]?[kamerActie[p]]:[])];
  beeldvak.style.setProperty('--tekst-onder',`${Math.ceil(lijst.length/3)*76+26}px`);
+ beeldvak.style.setProperty('--hoger',`${Math.max(0,Math.ceil(lijst.length/3)-2)*76}px`);
  ingangen.replaceChildren(...lijst.map(([naam,actie,icoon,info])=>{
   const b=document.createElement('button'), i=document.createElement('span'), status=document.createElement('small');
   i.className='icoon'; i.setAttribute('aria-hidden','true'); i.textContent=icoon; status.textContent=info||'';
