@@ -190,7 +190,7 @@ const INGANGEN={
  energie:()=>[['Prijs','prijs','€',(+ap.value<=12?'nu goedkoopst':''),+ap.value<=12?'a':''],['Zon','zon','☼',watt(s.zonW)],['Net','net','ϟ',watt(s.net),s.net<-50?'g':''],
   ['Auto','@auto','▰',s.auto?watt(s.auto):'€ 1,62 vandaag',s.auto>100?'g':''],['Airco','airco-detail','❄',watt(s.aircoW)],['Jacuzzi','jacuzzi','♨',s.jacuzzi||'Slim'],
   ['Droger','droger','◎','€ 0,08 vandaag'],['Kosten','kosten','€','€ 3,92 vandaag','o']],
- auto:()=>[['Laadmodus','laadmodus','⚙',s.laadmodus||'Slim'],['Laaddoel','laaddoel','ϟ',s.laaddoel||'80%'],
+ auto:()=>[['Laadmodus','laadmodus','⚙',s.laadmodus||'Slim'],['Laaddoel','laaddoel','ϟ',s.laaddoel||'80%'],['Vertrek','vertrek','◷',s.vertrek||'07:00',s.laadmodus==='Vertrek'?'a':''],
   ['Laadpaal','laadpaal','ϟ',s.auto?watt(s.auto):'Niet aan het laden',s.auto>100?'g':''],['Stekker','stekker','⌁',s.stekker?'In de auto':'Los'],
   ['Auto & planning','planning','▦','Vertrek · accu · ritten','o'],['Lease','lease','▤','','o'],['Laadkosten','kosten','€','€ 1,62 vandaag','o']],
  cameras:()=>[['Tuinlicht','!tuin','☼',s.tuin?'Aan':'Uit'],['Schuurlicht','!schuur','☼',s.schuur?'Aan':'Uit'],['Deurbel test','deurbel','◉','naar de tv']],
@@ -250,6 +250,7 @@ function toonDetail(id){
   radiatoren:()=>['Radiatoren','<label>Gewenste temperatuur <input type="number" min="5" max="30" step="0.5" value="20"></label>'],
   laadmodus:()=>['Laadmodus',rij(...['Slim','Vertrek','Tijd','Uit'].map(n=>link('!laadmodus:'+n,n)))+
    (s.laadmodus==='Vertrek'?rij(link('planning','Vertrekplanning')):'')],
+  vertrek:()=>['Vertrektijd',`<p>Kies wanneer de auto vol moet zijn; de laadmodus gaat dan op Vertrek.</p>`+rij(...['05','06','07','08','09','10'].map(u=>link('!vertrek:'+u,u+':00')))+rij(link('planning','Vertrekplanning'))],
   laaddoel:()=>['Laaddoel',rij(...['50%','80%','100%'].map(n=>link('!laaddoel:'+n,n)))],
   laadpaal:()=>['Laadpaal',rij(link('!laden',s.auto?'Stop laden':'Probeer laden'))],
   stekker:()=>['Stekker',rij(link('!stekker',s.stekker?'Losmaken':'Aansluiten'))],
@@ -284,6 +285,7 @@ function navigeer(doel){
   else if(actie==='donker') s.lampen=0;
   else if(actie==='scene'){s.scene=waarde; s.lampen=1;}
   else if(actie==='tuin'||actie==='schuur'||actie==='kachel') s[actie]=!s[actie];
+  else if(actie==='vertrek'){s.vertrek=waarde+':00'; s.laadmodus='Vertrek';}
   else if(actie==='laden'){s.auto=s.auto?0:3700; if(s.auto) s.stekker=1;}
   else if(actie==='stekker'){s.stekker=s.stekker?0:1; if(!s.stekker) s.auto=0;}
   else if(actie==='zon'){s.zon=Number(!s.zon); s.zonW=s.zon?1100:0;}
