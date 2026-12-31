@@ -177,7 +177,7 @@ const INGANGEN={
  klimaat:()=>[['Kachel','kachel','♨',s.kachel?'Aan':'Uit'],['Airco beneden','airco-beneden','❄',modi[s.airco]],['Airco boven','airco-boven','❄',modi[s.airco]],
   ['Radiatoren','radiatoren','♨'],['Kachelgebruik','kachelgebruik','▥'],['Airco-verbruik','airco-detail','▥','Beide units samen']],
  energie:()=>[['Prijs','prijs','€'],['Zon','zon','☼',watt(s.zonW)],['Net','net','ϟ',watt(s.net)],['Auto','@auto','▰',s.auto?watt(s.auto):'€ 1,62 vandaag'],
-  ['Airco','airco-detail','❄',watt(s.aircoW)],['Kosten','kosten','€','€ 3,92 vandaag'],['Jacuzzi','jacuzzi','♨',s.jacuzzi||'Slim']],
+  ['Airco','airco-detail','❄',watt(s.aircoW)],['Kosten','kosten','€','€ 3,92 vandaag'],['Jacuzzi','jacuzzi','♨',s.jacuzzi||'Slim'],['Droger','droger','◎','€ 0,08 vandaag']],
  auto:()=>[['Laadmodus','laadmodus','⚙',s.laadmodus||'Slim'],['Laaddoel','laaddoel','ϟ',s.laaddoel||'80%'],
   ['Laadpaal','laadpaal','ϟ',s.auto?watt(s.auto):'Niet aan het laden'],['Stekker','stekker','⌁',s.stekker?'In de auto':'Los'],
   ['Lease','lease','▤'],['Auto & planning','planning','▦','Vertrek, accu, ritten'],['Laadkosten','kosten','€','€ 1,62 vandaag']],
@@ -224,9 +224,10 @@ function toonDetail(id){
    '<p>Voorbeeld: 1,8 kWh vandaag · € 0,24 netto vandaag · € 8,35 deze maand · € 52,80 totaal.</p>'],
   kosten:()=>['Kosten','<table><thead><tr><th>Waarvan</th><th>Vandaag</th><th>Maand</th><th>Jaar</th></tr></thead><tbody>'+
    [['Huis totaal','3,92','98,20','921,15'],['Stroom','2,99','70,20','657,00'],['Gas','0,93','28,00','264,15'],
-    ['Auto','1,62','29,50','205,00'],['Jacuzzi','0,48','19,80','165,00'],['Airco netto','0,24','8,35','42,90']]
+    ['Auto','1,62','29,50','205,00'],['Jacuzzi','0,48','19,80','165,00'],['Airco netto','0,24','8,35','42,90'],['Droger','0,08','2,40','18,60']]
    .map(([n,...bedragen])=>`<tr><th scope="row">${n}</th>${bedragen.map(b=>`<td>€ ${b}</td>`).join('')}</tr>`).join('')+
-   '</tbody></table>'+rij(link('@auto','Auto: laden'),link('jacuzzi','Jacuzzi'),link('airco-detail',AIRCO_DETAIL))],
+   '</tbody></table>'+rij(link('@auto','Auto: laden'),link('jacuzzi','Jacuzzi'),link('airco-detail',AIRCO_DETAIL),link('droger','Droger'))],
+  droger:()=>['Droger','<p>Voorbeeld: programma klaar · 0,3 kWh dit programma · € 0,08 vandaag · € 2,40 deze maand · € 18,60 dit jaar. Kosten tegen de netto stroomprijs: eigen zonnestroom is gratis.</p>'+rij(link('kosten','Huiskosten & apparaten'))],
   jacuzzi:()=>['Jacuzzi',`<p>Modus: ${s.jacuzzi||'Slim'}. Kosten vandaag: € 0,48.</p>`+
    rij(...['Slim','Direct','Uit'].map(n=>link('!jacuzzi:'+n,n)))+
    `<label>Max. prijs slim verwarmen jacuzzi (ct) <input aria-label="Max. prijs slim verwarmen jacuzzi (ct)" type="number" step="1" value="${s.jacuzziPrijs??25}" data-waarde="jacuzziPrijs"></label>`+
@@ -280,7 +281,7 @@ function navigeer(doel){
  }
  if(detail.open) terug.push([onderwerp,s.pagina]);
  if(doel==='airco-detail') s.pagina='klimaat';
- if(doel==='kosten'||doel==='jacuzzi') s.pagina='energie';
+ if(doel==='kosten'||doel==='jacuzzi'||doel==='droger') s.pagina='energie';
  if(doel==='tuin') s.pagina='verlichting';
  teken(); toonDetail(doel);
 }
