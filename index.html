@@ -195,8 +195,7 @@ const INGANGEN={
   ['Auto','@auto','▰',s.auto?watt(s.auto):'€ 1,62 vandaag',s.auto>100?'g':''],['Airco','airco-detail','❄',watt(s.aircoW)],['Jacuzzi','jacuzzi','♨',s.jacuzzi||'Slim'],
   ['Droger','droger','◎','€ 0,08 vandaag'],['Kosten','kosten','€','€ 3,92 vandaag','o']],
  auto:()=>[['Laadmodus','laadmodus','⚙',s.laadmodus||'Slim'],['Laaddoel','laaddoel','ϟ',s.laaddoel||'80%'],['Vertrek','vertrek','◷',s.vertrek||'07:00',s.laadmodus==='Vertrek'?'a':''],
-  ['Laadpaal','laadpaal','ϟ',s.auto?watt(s.auto):'Niet aan het laden',s.auto>100?'g':''],['Stekker','stekker','⌁',s.stekker?'In de auto':'Los'],
-  ['Auto & planning','planning','▦','Vertrek · accu · ritten','o'],['Lease','lease','▤','','o'],['Laadkosten','kosten','€','€ 1,62 vandaag','o']],
+  ['Details','planning','▦','Laadpaal · lease','o'],['Laadkosten','kosten','€','€ 1,62 vandaag','o']],
  cameras:()=>[['Tuinlicht','!tuin','☼',s.tuin?'Aan':'Uit'],['Schuurlicht','!schuur','☼',s.schuur?'Aan':'Uit'],['Deurbel test','deurbel','◉','naar de tv']],
  verlichting:()=>[['Kamers','licht-kamers','▦',lichtStatus()],['Overig','licht-overig','⌂'],['Tuin','tuin','☼','Automatisch'],['Alles uit','!donker','◌','behalve tuin']],
 };
@@ -259,7 +258,7 @@ function toonDetail(id){
   laadpaal:()=>['Laadpaal',rij(link('!laden',s.auto?'Stop laden':'Probeer laden'))],
   stekker:()=>['Stekker',rij(link('!stekker',s.stekker?'Losmaken':'Aansluiten'))],
   lease:()=>['Leasekilometers','<p>Voorbeeld: 250 km speling · 1200 km per maand.</p>'],
-  planning:()=>['Auto & planning','<label>Vertrektijd <input type="time" value="07:00"></label><p>Accu: 80% · bereik: 320 km.</p>'],
+  planning:()=>['Details',rij(link('laadpaal','Laadpaal'),link('stekker','Stekker'),link('lease','Lease'))+'<label>Vertrektijd <input type="time" value="07:00"></label><p>Accu: 80% · bereik: 320 km.</p>'],
   prijs:()=>['Prijzen','<p>Pas het voorbeeldtarief aan bij Airco: verbruik &amp; kosten.</p>'+rij(link('airco-detail',AIRCO_DETAIL),link('kosten','Huiskosten & apparaten'))],
   zon:()=>['Zonnepanelen',`<p>${watt(s.zonW)} nu</p>`+rij(link('!zon',s.zon?'Zon uit':'Zon aan'))],
   net:()=>['Stroom nu',`<p>${watt(s.net)} ${s.net<0?'terug':'net'}</p>`+rij(link('kosten','Huiskosten & apparaten'))],
