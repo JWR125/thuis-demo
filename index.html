@@ -27,6 +27,10 @@
  #prijsk svg{width:24px;height:24px;flex:none} #prijsk b{display:block;font-size:15px;font-weight:600;white-space:nowrap} #prijsk small{display:block;font-size:12px;opacity:.85;white-space:nowrap}
  #tandw{top:16px;left:auto;right:16px;width:40px;height:40px;border-radius:50%;justify-content:center;cursor:default} #tandw svg{width:22px;height:22px}
  #prijsk small.nu{color:#3ddc84;opacity:1;font-weight:600}
+ 
+ #aandacht{top:16px;left:auto;right:64px;width:40px;height:40px;border-radius:50%;justify-content:center;padding:0;color:#ff9800;border-color:rgba(255,152,0,.7);font-size:20px;font-weight:800;animation:aandacht 2.4s ease-in-out infinite}
+ #aandacht::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#ff9800;color:#1a1206;font-size:10.5px;font-weight:700;line-height:16px;text-align:center}
+ @keyframes aandacht{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.22),0 0 0 0 rgba(255,152,0,.45)}50%{box-shadow:0 4px 16px rgba(0,0,0,.22),0 0 0 6px rgba(255,152,0,0)}}
  #naar-home{top:16px;left:auto;right:64px;width:40px;height:40px;border-radius:50%;justify-content:center;padding:0;font-size:20px}
  
  #ingangen{position:absolute;inset:auto 14px 14px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;z-index:3}
@@ -43,6 +47,7 @@
   #v{height:calc(568px + var(--hoger,0px))}
   #tandw{top:10px;left:auto;right:10px;width:34px;height:34px} #tandw svg{width:20px;height:20px}
   #naar-home{top:10px;right:50px;width:34px;height:34px}
+  #aandacht{top:10px;width:34px;height:34px;font-size:17px}
   #ingangen{inset:auto 10px 10px;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
   #ingangen button{min-width:0;height:68px;padding:0 6px;font-size:12px}
   #ingangen small{font-size:10.5px}
@@ -117,8 +122,9 @@ const opties={
  airco:{Uit:'',Verwarmen:'warm',Koelen:'koel'},
  lampen:{Uit:0,Aan:1},
  kachel:{Uit:0,'Aan (rook)':1},
+ meldingen:{Geen:0,'1':1,'3':3},
 };
-const s={toestel:'desktop',pagina:'home',dagdeel:'dag',weer:'sunny',zon:0,zonW:0,net:0,auto:0,stekker:0,airco:'',lampen:0,kachel:0,aircoW:0};
+const s={toestel:'desktop',pagina:'home',dagdeel:'dag',weer:'sunny',zon:0,zonW:0,net:0,auto:0,stekker:0,airco:'',lampen:0,kachel:0,aircoW:0,meldingen:0};
 const WEER={partlycloudy:'weer_wolken',cloudy:'weer_bewolkt',fog:'weer_mist',rainy:'weer_regen',pouring:'weer_regen',hail:'weer_regen',
  lightning:'weer_onweer','lightning-rainy':'weer_onweer',snowy:'weer_sneeuw','snowy-rainy':'weer_sneeuw',windy:'weer_wind','windy-variant':'weer_wind'};
 const NEERSLAG={rainy:'neerslag_regen',pouring:'neerslag_zwaar',hail:'neerslag_zwaar',lightning:'neerslag_bliksem','lightning-rainy':'neerslag_onweer',
@@ -167,6 +173,9 @@ const ingangen=document.createElement('nav'), homeKnop=document.createElement('b
 ingangen.id='ingangen'; ingangen.setAttribute('aria-label','Bediening'); beeldvak.appendChild(ingangen);
 homeKnop.id='naar-home'; homeKnop.className='pil'; homeKnop.textContent='⌂'; homeKnop.setAttribute('aria-label','Thuis');
 beeldvak.appendChild(homeKnop);
+const aandacht=document.createElement('button');
+aandacht.id='aandacht'; aandacht.className='pil'; aandacht.textContent='!'; aandacht.setAttribute('aria-label','Aandacht'); aandacht.hidden=true;
+beeldvak.appendChild(aandacht);
 const AIRCO_DETAIL='Airco: verbruik & kosten';
 const lichtStatus=()=>s.lampen?'Lampen aan':'Lampen uit';
 const modi={warm:'Verwarmen',koel:'Koelen','':'Uit'};
@@ -252,6 +261,7 @@ function toonDetail(id){
   zon:()=>['Zonnepanelen',`<p>${watt(s.zonW)} nu</p>`+rij(link('!zon',s.zon?'Zon uit':'Zon aan'))],
   net:()=>['Stroom nu',`<p>${watt(s.net)} ${s.net<0?'terug':'net'}</p>`+rij(link('kosten','Huiskosten & apparaten'))],
   deurbel:()=>['Deurbel test','<p>In Home Assistant opent de test het voordeurbeeld op de tv.</p>'],
+  aandacht:()=>['Aandacht',`<p>${s.meldingen} ${s.meldingen===1?'punt vraagt':'punten vragen'} aandacht: reparaties, updates of meldingen. In Home Assistant opent dit Instellingen (of Notificaties als er alleen meldingen zijn).</p>`],
   weer:()=>['Weer',`<p>${WEER_T[s.weer]??12} °C · ${WEER_NL[s.weer]||'bewolkt'}</p>`],
   instellingen:()=>['Instellingen',s.pagina==='klimaat'
    ?rij(link('kachelinstellingen','Kachelinstellingen'),link('airco-detail','Airco: buitenunit'))
@@ -292,6 +302,7 @@ function navigeer(doel){
  teken(); toonDetail(doel);
 }
 homeKnop.onclick=()=>navigeer('@home');
+aandacht.onclick=()=>navigeer('aandacht');
 detail.addEventListener('close',()=>{terug.length=0;});
 detail.addEventListener('click',e=>{const b=e.target.closest('button[data-naar]'); if(b) navigeer(b.dataset.naar);});
 detail.addEventListener('change',e=>{if(e.target.dataset.waarde) s[e.target.dataset.waarde]=e.target.valueAsNumber;});
@@ -336,7 +347,12 @@ const nettoCt=()=>s.net>0?+ap.value*s.net/(s.net+s.zonW):0;
 function weerPrijs(){
  const home=s.pagina==='home', wk=document.getElementById('weerk'), pk=document.getElementById('prijsk');
  pk.hidden=true;
- wk.hidden=!home; document.getElementById('tandw').hidden=!home&&s.pagina!=='auto'; if(!home) return;
+ wk.hidden=!home; document.getElementById('tandw').hidden=!home&&s.pagina!=='auto';
+ // Op elke pagina links van de rondjes rechtsboven; verdwijnt als er niets meer openstaat.
+ const rechts=home?1:2, tel=beeldvak.clientWidth<=600;
+ aandacht.hidden=!s.meldingen; aandacht.dataset.n=s.meldingen>9?'9+':s.meldingen;
+ aandacht.style.right=`${(tel?10:16)+rechts*(tel?40:48)}px`;
+ if(!home) return;
  wk.querySelector('b').textContent=WEER_T[s.weer]+'°'; wk.title=s.weer==='sunny'&&s.dagdeel==='nacht'?'helder':WEER_NL[s.weer];
  const bruto=+ap.value, netto=s.net>0?bruto*s.net/(s.net+s.zonW):0, ct=x=>x.toFixed(1).replace('.',',');
  pk.querySelector('svg').style.color=prijsKleur(netto);
